@@ -1,0 +1,4 @@
+.refact/
+.qodo/
+.vscode/
+*.log
