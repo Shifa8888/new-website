@@ -597,6 +597,40 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- ===== CUSTOM CURSOR ===== -->
+    <style>
+        html, html body, html body *, html body *::before, html body *::after { cursor: none !important; }
+        #cursor-ring, #cursor-dot { position: fixed !important; top: 0 !important; left: 0 !important; z-index: 2147483647 !important; pointer-events: none !important; will-change: transform !important; border-radius: 50%; }
+        #cursor-ring { width: 36px; height: 36px; border: 2px solid rgba(20,184,166,0.6); transform: translate(-50%,-50%); transition: width .25s ease, height .25s ease, border-color .25s ease, background .25s ease; }
+        #cursor-dot  { width: 8px; height: 8px; background: #14b8a6; transform: translate(-50%,-50%); transition: width .15s ease, height .15s ease; }
+        body.cursor-hover #cursor-ring { width: 55px; height: 55px; border-color: rgba(13,92,81,0.7); background: rgba(20,184,166,0.08); }
+        body.cursor-hover #cursor-dot  { width: 5px; height: 5px; background: #0d5c51; }
+        body.cursor-click #cursor-ring { width: 20px; height: 20px; border-color: rgba(13,92,81,1); background: rgba(20,184,166,0.25); }
+        .btn, a.btn, button { position: relative; overflow: hidden; }
+        .ripple-circle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.35); transform: scale(0); animation: rippleAnim .55s linear; pointer-events: none; }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+        @media (pointer: coarse) { * { cursor: auto !important; } #cursor-ring, #cursor-dot { display: none; } }
+    </style>
+    <script>
+        (function(){
+            var ring = document.createElement('div'); ring.id = 'cursor-ring';
+            var dot  = document.createElement('div'); dot.id  = 'cursor-dot';
+            document.documentElement.appendChild(ring);
+            document.documentElement.appendChild(dot);
+            var mx=0,my=0,rx=0,ry=0;
+            window.addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; dot.style.transform='translate(calc('+mx+'px - 50%),calc('+my+'px - 50%))'; },{passive:true});
+            (function loop(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.transform='translate(calc('+rx+'px - 50%),calc('+ry+'px - 50%))'; requestAnimationFrame(loop); })();
+            var hs='a,button,.btn,.bento-card,.pillar-card,.modality-box,.brand-card,.feature-box,input,textarea,select,label,.social-btn,.accordion-button';
+            document.addEventListener('mouseover',function(e){ if(e.target.closest(hs)) document.body.classList.add('cursor-hover'); });
+            document.addEventListener('mouseout', function(e){ if(e.target.closest(hs)) document.body.classList.remove('cursor-hover'); });
+            window.addEventListener('mousedown',function(){ document.body.classList.add('cursor-click'); });
+            window.addEventListener('mouseup',  function(){ document.body.classList.remove('cursor-click'); });
+            document.addEventListener('click',function(e){ var btn=e.target.closest('.btn,button,a.btn'); if(!btn) return; var r=btn.getBoundingClientRect(),s=Math.max(r.width,r.height),x=e.clientX-r.left-s/2,y=e.clientY-r.top-s/2,sp=document.createElement('span'); sp.className='ripple-circle'; sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+x+'px;top:'+y+'px'; btn.appendChild(sp); setTimeout(function(){ sp.remove(); },600); });
+            var t=0;
+            window.addEventListener('mousemove',function(e){ t++; if(t%4!==0) return; var s=document.createElement('div'),sz=Math.random()*6+3; s.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:rgba(20,184,166,'+(Math.random()*.5+.3)+');pointer-events:none;z-index:2147483646;transform:translate(-50%,-50%);transition:opacity .5s ease,transform .5s ease;'; document.documentElement.appendChild(s); requestAnimationFrame(function(){ s.style.opacity='0'; s.style.transform='translate(-50%,-50%) scale(0) translateY(-'+(Math.random()*15+5)+'px)'; }); setTimeout(function(){ s.remove(); },520); },{passive:true});
+        })();
+    </script>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const animatedElements = document.querySelectorAll('[data-animate]');

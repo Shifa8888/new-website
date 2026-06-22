@@ -647,13 +647,19 @@
     <span class="px-3 py-1 bg-white border rounded-pill text-dark fw-bold shadow-sm small mb-3 d-inline-block">
         <i class="fa-solid fa-star text-warning me-1"></i> Premium Mental Healthcare
     </span>
-</div>                    <h1 class="hero-title mb-4">
-                        A Journey to <br><span>Peace & Recovery</span> Starts Here
-                    </h1>
-                    <p class="text-muted fs-5 mb-5 lead">
-                        We provide world-class addiction treatment and psychiatric care in a safe, supportive environment. Reclaim your life with our expert team.
-                    </p>
-<div class="d-flex flex-column flex-sm-row gap-3">
+</div>     
+
+<div class="hero-container" style="position: relative; overflow: hidden; width: 100%; height: 80vh; background-color: #f4f9f9;"> 
+    
+    <video autoplay loop muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; z-index: 1;">
+        <source src="./images/video.mp4" type="video/mp4">
+        <source src="./images/video.mp4" type="video/webm">
+        Your browser does not support the video tag.
+    </video>
+
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(244,249,249,0) 20%, rgba(244,249,249,0.8) 80%); z-index: 2; pointer-events: none;"></div>
+
+    </div><div class="d-flex flex-column flex-sm-row gap-3">
     <a href="#" class="btn btn-custom btn-lg px-4 fs-6"><i class="fa-solid fa-circle-chevron-right me-2"></i>Get Immediate Help</a>
     <a href="#" class="btn btn-outline-dark btn-lg px-4 fs-6 rounded-pill"><i class="fa-solid fa-play me-2"></i>Watch Recovery Stories</a>
 </div>                </div>
@@ -1272,6 +1278,230 @@
 
             animatedElements.forEach(el => observer.observe(el));
         });
+    </script>
+
+    <!-- ===== CUSTOM CURSOR + BUTTON RIPPLE ===== -->
+    <style>
+        /* Hide default cursor — full site override */
+        html, html body, html body *,
+        html body *::before, html body *::after {
+            cursor: none !important;
+        }
+
+        /* Cursor must sit above EVERYTHING including fixed navbars, modals, iframes */
+        #cursor-ring,
+        #cursor-dot {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            z-index: 2147483647 !important; /* max possible z-index */
+            pointer-events: none !important;
+            will-change: transform !important;
+        }
+
+        /* Outer ring */
+        #cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 2px solid rgba(20, 184, 166, 0.6);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.25s ease, height 0.25s ease,
+                        border-color 0.25s ease, background 0.25s ease;
+        }
+
+        /* Inner dot */
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #14b8a6;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.15s ease, height 0.15s ease, background 0.15s ease;
+        }
+
+        /* Hover state — ring expands, fills with teal tint */
+        body.cursor-hover #cursor-ring {
+            width: 55px;
+            height: 55px;
+            border-color: rgba(13, 92, 81, 0.7);
+            background: rgba(20, 184, 166, 0.08);
+        }
+        body.cursor-hover #cursor-dot {
+            width: 5px;
+            height: 5px;
+            background: #0d5c51;
+        }
+
+        /* Click burst */
+        body.cursor-click #cursor-ring {
+            width: 20px;
+            height: 20px;
+            border-color: rgba(13, 92, 81, 1);
+            background: rgba(20, 184, 166, 0.25);
+        }
+
+        /* ===== RIPPLE on buttons ===== */
+        .btn, a.btn, button {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(0);
+            animation: rippleAnim 0.55s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* ===== BUTTON SHINE SWEEP ===== */
+        .btn-custom::after,
+        .btn-outline-dark::after,
+        .loop-break-btn::after,
+        .btn-custom.ms-lg-2::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+        }
+        .btn-custom:hover::after,
+        .btn-outline-dark:hover::after,
+        .loop-break-btn:hover::after {
+            animation: shineSweep 0.55s ease forwards;
+        }
+        @keyframes shineSweep {
+            0%   { left: -75%; }
+            100% { left: 130%; }
+        }
+
+        /* ===== MAGNETIC PULSE on hover ===== */
+        .btn-custom:hover,
+        .loop-break-btn:hover {
+            animation: magneticPulse 0.4s ease;
+        }
+        @keyframes magneticPulse {
+            0%   { transform: translateY(0) scale(1); }
+            40%  { transform: translateY(-4px) scale(1.04); }
+            70%  { transform: translateY(-2px) scale(1.02); }
+            100% { transform: translateY(-2px) scale(1); }
+        }
+
+        /* Disable cursor effects on touch devices */
+        @media (pointer: coarse) {
+            * { cursor: auto !important; }
+            #cursor-ring, #cursor-dot { display: none; }
+        }
+    </style>
+
+    <script>
+        (function () {
+            /* ── Custom Cursor ── */
+            const ring = document.createElement('div');
+            ring.id = 'cursor-ring';
+            const dot = document.createElement('div');
+            dot.id = 'cursor-dot';
+
+            // Append to <html> directly — avoids body overflow clipping
+            document.documentElement.appendChild(ring);
+            document.documentElement.appendChild(dot);
+
+            let mouseX = 0, mouseY = 0;
+            let ringX  = 0, ringY  = 0;
+
+            window.addEventListener('mousemove', e => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                // dot: instant follow via transform
+                dot.style.transform = `translate(calc(${mouseX}px - 50%), calc(${mouseY}px - 50%))`;
+            }, { passive: true });
+
+            // Ring: smooth lag via rAF + transform
+            (function animateRing() {
+                ringX += (mouseX - ringX) * 0.12;
+                ringY += (mouseY - ringY) * 0.12;
+                ring.style.transform = `translate(calc(${ringX}px - 50%), calc(${ringY}px - 50%))`;
+                requestAnimationFrame(animateRing);
+            })();
+
+            // Hover state via event delegation
+            const hoverSelector = 'a, button, .btn, .bento-card, .orbit-node, .pillar-card, .modality-box, .brand-card, .loop-step-card, .feature-box, input, textarea, select, label, .social-btn, .navbar-toggler, .carousel-control-prev, .carousel-control-next';
+
+            document.addEventListener('mouseover', e => {
+                if (e.target.closest(hoverSelector)) {
+                    document.body.classList.add('cursor-hover');
+                }
+            });
+            document.addEventListener('mouseout', e => {
+                if (e.target.closest(hoverSelector)) {
+                    document.body.classList.remove('cursor-hover');
+                }
+            });
+
+            // Click burst
+            window.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
+            window.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
+
+            // Hide when mouse leaves browser window
+            document.addEventListener('mouseleave', () => {
+                ring.style.opacity = '0';
+                dot.style.opacity  = '0';
+            });
+            document.addEventListener('mouseenter', () => {
+                ring.style.opacity = '1';
+                dot.style.opacity  = '1';
+            });
+
+            /* ── Ripple on every button click ── */
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('.btn, button, a.btn');
+                if (!btn) return;
+                const rect   = btn.getBoundingClientRect();
+                const size   = Math.max(rect.width, rect.height);
+                const x      = e.clientX - rect.left - size / 2;
+                const y      = e.clientY - rect.top  - size / 2;
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-circle';
+                ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+
+            /* ── Trailing sparkles ── */
+            let sparkThrottle = 0;
+            window.addEventListener('mousemove', e => {
+                sparkThrottle++;
+                if (sparkThrottle % 4 !== 0) return;
+                const spark = document.createElement('div');
+                const size  = Math.random() * 6 + 3;
+                spark.style.cssText = `
+                    position:fixed;
+                    left:${e.clientX}px;
+                    top:${e.clientY}px;
+                    width:${size}px;
+                    height:${size}px;
+                    border-radius:50%;
+                    background:rgba(20,184,166,${Math.random()*0.5+0.3});
+                    pointer-events:none;
+                    z-index:2147483646;
+                    transform:translate(-50%,-50%);
+                    transition:opacity 0.5s ease, transform 0.5s ease;
+                `;
+                document.documentElement.appendChild(spark);
+                requestAnimationFrame(() => {
+                    spark.style.opacity   = '0';
+                    spark.style.transform = `translate(-50%,-50%) scale(0) translateY(-${Math.random()*15+5}px)`;
+                });
+                setTimeout(() => spark.remove(), 520);
+            }, { passive: true });
+        })();
     </script>
 </body>
 </html> 
