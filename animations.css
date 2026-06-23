@@ -1,0 +1,398 @@
+/* Advanced Button Animations for All Pages */
+/* This file contains enhanced animations for all buttons across the project */
+
+/* === BUTTON PULSE ANIMATION === */
+@keyframes pulse-animation {
+    0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+}
+
+@keyframes pulse-animation-primary {
+    0% { box-shadow: 0 0 0 0 rgba(13, 92, 81, 0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(13, 92, 81, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(13, 92, 81, 0); }
+}
+
+/* === BUTTON GLOW ANIMATION === */
+@keyframes glow-animation {
+    0%, 100% { box-shadow: 0 0 10px rgba(20, 184, 166, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.8); }
+}
+
+@keyframes glow-animation-primary {
+    0%, 100% { box-shadow: 0 0 10px rgba(13, 92, 81, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(13, 92, 81, 0.8); }
+}
+
+/* === BUTTON SHAKE ANIMATION === */
+@keyframes shake-animation {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+    20%, 40%, 60%, 80% { transform: translateX(3px); }
+}
+
+/* === BUTTON BOUNCE ANIMATION === */
+@keyframes bounce-animation {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+}
+
+/* === BUTTON FLIP ANIMATION === */
+@keyframes flip-animation {
+    0% { transform: perspective(400px) rotateY(0); }
+    100% { transform: perspective(400px) rotateY(360deg); }
+}
+
+/* === BUTTON WIGGLE ANIMATION === */
+@keyframes wiggle-animation {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+}
+
+/* === BUTTON ENTRANCE ANIMATIONS === */
+@keyframes button-enter-scale {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes button-enter-slide-up {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes button-enter-slide-right {
+    0% { transform: translateX(-30px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* === CLICK ANIMATION === */
+@keyframes click-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* === RIPPLE EFFECT === */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.ripple:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* === ANIMATED BUTTON CLASSES === */
+.btn-animate-pulse {
+    animation: pulse-animation 2s infinite;
+}
+
+.btn-animate-pulse-primary {
+    animation: pulse-animation-primary 2s infinite;
+}
+
+.btn-animate-glow {
+    animation: glow-animation 1.5s infinite alternate;
+}
+
+.btn-animate-glow-primary {
+    animation: glow-animation-primary 1.5s infinite alternate;
+}
+
+.btn-animate-bounce {
+    animation: bounce-animation 2s infinite;
+}
+
+.btn-animate-wiggle:hover {
+    animation: wiggle-animation 0.5s ease;
+}
+
+.btn-animate-scale {
+    animation: button-enter-scale 0.5s ease-out;
+}
+
+.btn-animate-slide-up {
+    animation: button-enter-slide-up 0.6s ease-out;
+}
+
+.btn-animate-slide-right {
+    animation: button-enter-slide-right 0.6s ease-out;
+}
+
+/* === HOVER EFFECTS === */
+.btn-hover-grow:hover {
+    transform: scale(1.05);
+}
+
+.btn-hover-shake:hover {
+    animation: shake-animation 0.5s ease;
+}
+
+.btn-hover-bounce:hover {
+    animation: bounce-animation 0.5s ease;
+}
+
+.btn-hover-flip:hover {
+    animation: flip-animation 0.6s ease;
+}
+
+/* === CLICK EFFECTS === */
+.btn-click:active {
+    animation: click-animation 0.2s ease;
+}
+
+/* === CTA BUTTON STYLES === */
+.cta-button {
+    background: linear-gradient(135deg, #0d5c51, #14b8a6);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+}
+
+.cta-button:active {
+    transform: translateY(-1px);
+}
+
+/* === FLOATING ACTION BUTTON === */
+.fab-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d5c51, #14b8a6);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+    transition: all 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.fab-button:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.4);
+}
+
+/* === ANIMATED NAV BUTTONS === */
+.nav-button {
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-button::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #14b8a6;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-button:hover::before {
+    width: 100%;
+}
+
+/* === ANIMATED FORM BUTTONS === */
+.form-button {
+    background: linear-gradient(135deg, #0d5c51, #14b8a6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-button:hover {
+    background: linear-gradient(135deg, #14b8a6, #0d5c51);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(20, 184, 166, 0.2);
+}
+
+.form-button:active {
+    transform: translateY(0);
+}
+
+/* === LOADING BUTTON ANIMATION === */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: btn-spin 1s linear infinite;
+}
+
+@keyframes btn-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* === ANIMATED ICON BUTTONS === */
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(20, 184, 166, 0.1);
+    color: #0d5c51;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon-button:hover {
+    background: rgba(20, 184, 166, 0.2);
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* === BUTTON GROUP ANIMATIONS === */
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.button-group button {
+    animation: button-enter-scale 0.3s ease-out;
+    animation-fill-mode: both;
+}
+
+.button-group button:nth-child(1) { animation-delay: 0.1s; }
+.button-group button:nth-child(2) { animation-delay: 0.2s; }
+.button-group button:nth-child(3) { animation-delay: 0.3s; }
+.button-group button:nth-child(4) { animation-delay: 0.4s; }
+
+/* === SCROLL REVEAL ANIMATIONS === */
+[data-animate] {
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+[data-animate].animate-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.scroll-reveal, .reveal-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.scroll-reveal.active, .scroll-reveal.is-visible,
+.reveal-card.active, .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Enhanced entrance animations */
+.bento-card, .feature-box, .pillar-card, .team-card, .direct-card, .direct-row {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bento-card:hover, .feature-box:hover, .pillar-card:hover, .team-card:hover, .direct-card:hover, .direct-row:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(13, 92, 81, 0.08) !important;
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* === RESPONSIVE ANIMATIONS === */
+@media (max-width: 768px) {
+    .btn-animate-pulse,
+    .btn-animate-pulse-primary,
+    .btn-animate-glow,
+    .btn-animate-glow-primary {
+        animation: none;
+    }
+    
+    .fab-button {
+        animation: float-mobile 3s ease-in-out infinite;
+    }
+    
+    @keyframes float-mobile {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    /* Reduce animation intensity on mobile */
+    .scroll-reveal, .reveal-card {
+        transform: translateY(20px) scale(0.98);
+    }
+    
+    [data-animate] {
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+}
