@@ -888,7 +888,7 @@
                 <div class="video-wrapper position-relative p-2 shadow-lg" style="background: #ffffff; border-radius: 32px; border: 1px solid rgba(13, 92, 81, 0.08);">
                     <div class="ratio ratio-16x9 overflow-hidden position-relative" style="border-radius: 24px;">
                         
-                        <video id="purSakoonVideo" src="./images/VDO.mp4" poster="./images/video-thumbnail.jpg" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                        <video id="purSakoonVideo" src="./images/VDO.mp4" style="width: 100%; height: 100%; object-fit: cover;"></video>
                         
                         <div id="videoOverlay" class="position-absolute top-0 start-0 w-100 height-100 d-flex align-items-center justify-content-center" style="background: rgba(0, 0, 0, 0.25); cursor: pointer; transition: all 0.4s ease; width: 100%; height: 100%; z-index: 3;">
                             
@@ -956,21 +956,104 @@
     background-color: var(--primary-color, #0d5c51) !important;
     color: #ffffff !important;
 }
+
+/* Center the pause icon properly */
+.fa-pause {
+    margin-left: 0 !important;
+}
+
+/* Add pointer cursor to video for better UX */
+video {
+    cursor: pointer;
+}
 </style>
 
 <script>
-document.getElementById('videoOverlay').addEventListener('click', function() {
-    const video = document.getElementById('purSakoonVideo');
-    const overlay = this;
-    
-    // Play video and hide custom overlay
-    video.play();
-    video.controls = true; // Shows default player controls after starting
-    overlay.style.opacity = '0';
-    setTimeout(() => {
-        overlay.style.display = 'none';
-    }, 400);
+// Get video and overlay elements
+const video = document.getElementById('purSakoonVideo');
+const overlay = document.getElementById('videoOverlay');
+const playIcon = overlay.querySelector('.fa-play');
+
+// Track video state
+let isVideoPlaying = false;
+
+// Simple toggle function for video play/pause
+function toggleVideoPlayback() {
+    if (video.paused) {
+        // Video is paused, so play it
+        video.play();
+        isVideoPlaying = true;
+        
+        // Hide overlay with fade effect
+        overlay.style.opacity = '0';
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 400);
+        
+        // Change to play icon (though it will be hidden)
+        if (playIcon) {
+            playIcon.classList.remove('fa-pause');
+            playIcon.classList.add('fa-play');
+        }
+    } else {
+        // Video is playing, so pause it
+        video.pause();
+        isVideoPlaying = false;
+        
+        // Show overlay with fade effect
+        overlay.style.display = 'flex';
+        setTimeout(() => {
+            overlay.style.opacity = '1';
+        }, 10);
+        
+        // Change to pause icon
+        if (playIcon) {
+            playIcon.classList.remove('fa-play');
+            playIcon.classList.add('fa-pause');
+        }
+    }
+}
+
+// Click on overlay to play video
+overlay.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleVideoPlayback();
 });
+
+// Click on video to toggle play/pause
+video.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleVideoPlayback();
+});
+
+// When video ends, show overlay again with play icon
+video.addEventListener('ended', function() {
+    isVideoPlaying = false;
+    overlay.style.display = 'flex';
+    setTimeout(() => {
+        overlay.style.opacity = '1';
+    }, 10);
+    
+    // Change icon back to play
+    if (playIcon) {
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play');
+    }
+});
+
+// Update state tracking
+video.addEventListener('play', function() {
+    isVideoPlaying = true;
+});
+
+video.addEventListener('pause', function() {
+    isVideoPlaying = false;
+});
+
+// Initialize: hide default controls
+video.controls = false;
 </script><section class="testimonials-section py-5 testimonials-responsive" style="background-color: var(--light-cream); padding-top: 100px !important; padding-bottom: 40px !important;">
     <div class="container">
         
